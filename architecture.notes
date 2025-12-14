@@ -1,0 +1,41 @@
+Arquitectura:
+
+DisplayHandler:
+    in charge of handling when to switch to other pages or to show menu options
+
+    This can use a stack to store the navigation history
+
+Displayable:
+    interface that provides a method to display in the window
+
+
+Abstract factories:
+
+    WidgetsFactory:
+        creates widgets using the ones QT provides
+        should provide methods to:
+            - create a folder widget
+            - create a file widget
+            - create a push button widget
+
+    Widget:
+        FolderWidget
+            Represents a folder widget
+        FileWidget
+            Represents a file widget
+        PushButtonWidget
+            Represents a push button widget
+
+Decorator:
+
+    Use the decorator pattern for the widgets so it allows to set specific object to open when right click is performed.
+    For instance, the options in the menu for a folder widget might be different that the ones in a file widget
+    Could be dialogMenuHandler, setDialogMenuHandler
+
+    DialogMenuHandler
+        Interface of a dialog menu. It should provide a method to open
+
+        FolderDialogMenuHandler
+            Implementation for dialog menu handler to be opened when clicked on a folder
+        FileDialogMenuHandler
+            Implementation for dialog menu handler to be opened when clicked on a file
